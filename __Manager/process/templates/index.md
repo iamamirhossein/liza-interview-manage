@@ -16,8 +16,8 @@ coordination's `session.md`.
 ## Coordinations
 
 Work across several experts runs in `coordinations/<stamp>-<Name>/`, through `/{{PREFIX}}-coordinate`.
-`coordinations/index.md` lists every coordination, newest first. Owned paths are in
-`experts/roster.md`.
+`coordinations/index.md` lists every coordination, newest first, and `suggested-coordinations.md` the
+ones approved for later that have not started. Owned paths are in `experts/roster.md`.
 
 ## Known upcoming topics — no directory yet
 

@@ -38,14 +38,16 @@ cd "<root>" && git add -A -- <path> [<path> …] && git commit -m "<Dir>: <what 
 ```
 
 - **Your paths**: your turn folder, plus only the shared files you edited — that directory's
-  `session-index.md` and `important.md`, and any root files the task told you to change. A coordinator's
-  paths are the coordination folder, `coordinations/index.md`, and the round's verified turn folders
-  with those experts' `session-index.md` and the `important.md` files the round edited.
+  `session-index.md` and `important.md`, `suggested-coordinations.md`, and any root files the task told
+  you to change. A coordinator's paths are the coordination folder, `coordinations/index.md`,
+  `suggested-coordinations.md` when it changed it, and the round's verified turn folders with those
+  experts' `session-index.md` and the `important.md` files the round edited.
 - `-A` with paths also stages your own moves and deletions inside those paths.
 - Never use `git add .`, `git add -A` without paths, `git commit -a`, `git stash`, `git reset --hard`,
   `git clean` or `git checkout -- .`.
 - Before committing an `important.md`, check `wc -c <file>`: it must be at most 30720.
 - Commit messages: `experts/<Name>: …`, `__Manager: …`, `coordinations/<stamp>-<Name>: round NN — …`.
+  The subject is one line of at most 120 characters. Details go in the body, as a second `-m`.
 
 ## Push and verify
 
@@ -61,6 +63,8 @@ cd "<root>" && git fetch origin && git merge --no-edit origin/<branch> && git pu
 
 - **A conflict in a `session-index.md` or in `coordinations/index.md`**: keep every row. If your turn
   or coordination appears twice, keep the row that matches your `session-summary.md` or `session.md`.
+- **A conflict in `suggested-coordinations.md`**: keep every entry, then remove the ones that have
+  started (`coordinate.md` §9).
 - **Any other conflict**: run `git merge --abort`, stop, and report **BLOCKED** with the paths. Never
   resolve another session's content.
 - **Verify**: `git rev-parse HEAD` must equal the first field of `git ls-remote origin refs/heads/<branch>`.
@@ -89,6 +93,7 @@ simple-mode round, or in a coordinated turn of a dispatch-mode round.
   `git -C <repo> add -A -- <paths> && git -C <repo> commit -m "<Expert>: <what> [<suffix>]" -- <paths>`.
   `<suffix>` is `<Name> rNN Cn` in a coordinated turn, `<Name> rNN` in a simple-mode round, and
   `direct <stamp>` in a direct turn. Shared host files go in the commit of the area that needed them.
+  The subject is at most 120 characters; details go in the body.
 - **Locks.** If `index.lock` exists, or another build holds files, wait 10 seconds and retry, up to 5
   times. Never delete a lock while a Git process is running, and never delete another expert's build
   output.

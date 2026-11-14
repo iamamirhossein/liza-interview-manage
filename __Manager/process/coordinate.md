@@ -30,9 +30,12 @@ round.
   - `task.txt`: the input, verbatim, never edited;
   - `feedbacks.md`;
   - `session.md`;
+  - `suggestion.md`: its entry from `suggested-coordinations.md`, when it has one (§9);
   - its row at the top of `coordinations/index.md`.
-- **`<prefix>-coordinate <description>`**: match the About lines in `coordinations/index.md`. Otherwise
-  ask, suggesting a PascalCase name (after a meeting, for example, `CheckoutRedesign`).
+- **`<prefix>-coordinate <description>`**: match the About lines in `coordinations/index.md`. If none
+  fits, an entry in `suggested-coordinations.md` that fits gives the name. Otherwise ask, suggesting a
+  PascalCase name (after a meeting, for example, `CheckoutRedesign`).
+- **A closed coordination** (§10) is never continued. Say so, and offer a coordination that names it.
 - One person works on a coordination at a time. Anyone may continue it once a round is committed.
 
 ## 3. Records
@@ -44,7 +47,10 @@ round.
   - the current round, its mode and its status;
   - the next action;
   - in dispatch mode, the dispatch table: command, expert, turn folder, agent, status;
-  - one line per closed round, with its mode.
+  - one line per closed round, with its mode;
+  - `## Open items`: final-state items not met, open questions and gaps, carried from round to round.
+    An item leaves when it is answered, built, moved or dropped;
+  - `Status: CLOSED <yyyy-mm-dd>` at the top, once the coordination is closed (§10).
 - **`roundNN/coordinator-log.md`**: written **as information arrives, never reconstructed at the end**.
   - **Decisions** `D1`, `D2`, …: each with its trigger (`C3 Q2`, or a user input), the decision, its
     reason, and whether it stays within the approved summary or the user approved it.
@@ -60,8 +66,10 @@ round.
   Update the log as the work progresses, and before every reply. A new session must be able to resume
   from `session.md` and the log alone.
 - **The row in `coordinations/index.md`**:
-  `- [<stamp>-<Name>](<stamp>-<Name>/session.md) — <round NN open | round NN closed> — <About>`.
-  Refresh it whenever a round opens or closes (`rules.md` §9).
+  `- [<stamp>-<Name>](<stamp>-<Name>/session.md) — <round NN open | round NN closed | closed <yyyy-mm-dd>> — <About>`.
+  `<About>` is the coordination's purpose in at most 200 characters, written when the coordination is
+  created. Refresh the status whenever a round opens or closes, or the coordination closes
+  (`rules.md` §9).
 - **Other files**: inputs that several rounds need sit at the coordination root. A round's files sit in
   `roundNN/`: `summary-vN.md`, `plan-vN.md`, `results-vN.md`, `human-handoff-<person>-vN.md`, and
   evidence. A delivered version is never edited.
@@ -71,7 +79,8 @@ round.
 A round is one change set: summary, go, the work, verification, close.
 
 - **Open** a round when you start drafting a change set: create `roundNN/` (the next number), log it,
-  and refresh the index row.
+  and refresh the index row. Entries in `suggested-coordinations.md` that are headed by this
+  coordination's folder name are this round's to take or to leave (§9).
 - **Choose the mode from the task.**
   - **Dispatch mode** when the work needs the experts themselves: decisions inside their areas,
     discussion between experts, or handoffs where one expert's result shapes another's work.
@@ -83,7 +92,8 @@ A round is one change set: summary, go, the work, verification, close.
 - **A change to the final state, the authority or the mode** needs a new summary version and a new go.
   Changes to details do not.
 - **An input that needs no change set** (a question, a note, no round open): record it, update
-  `session.md`, and commit those two files.
+  `session.md`, and commit those two files, with `suggested-coordinations.md` when the input changed
+  it.
 - **The user may stop a round at any time.** Nothing is reset. An abandoned round is recorded and
   committed.
 - **Pause** (near a session limit, for example): stop working and dispatching, log what is still
@@ -110,7 +120,7 @@ A round is one change set: summary, go, the work, verification, close.
 | Push the feature branch at round close (never a protected branch) | yes / no |
 | Open a PR into the integration branch | yes / no |
 | <each further row of the root AGENTS.md authority defaults> | no unless ticked |
-## 6. Acceptance checks · out of scope · your steps
+## 6. Acceptance checks · out of scope · suggested coordinations · your steps
 ## 7. Questions (numbered, each with a recommendation)
 ```
 
@@ -144,13 +154,13 @@ exception from an earlier round.
 
      ```markdown
      # Turn <stamp> — <Name> round NN, simple mode — <Expert>
-     About: <one line; it becomes the session-index row>
+     About: <the round's purpose here, in at most 200 characters; it becomes the session-index row>
      Status: DONE | PARTIAL
      Record: coordinations/<coordination folder>/roundNN/
 
      ## What changed here (paths, and the commit SHA per repo)
      ## Checks
-     ## Rules made or changed
+     ## Rules made or changed (with any merged or removed to make room)
      ```
 
    - its row at the top of that expert's `session-index.md`;
@@ -192,7 +202,8 @@ exception from an earlier round.
   - the commit touches only owned paths (`git -C <repo> show --stat <sha>`);
   - the build and tests pass;
   - browser checks pass, where relevant;
-  - any `important.md` the turn edited is at most 30,720 bytes;
+  - any `important.md` the turn edited is at most 30,720 bytes, and the handoff names what it merged
+    or removed to make room;
   - the expert wrote its `session-index.md` row.
 
   A defect goes back to its owner as a fix command.
@@ -206,6 +217,7 @@ exception from an earlier round.
 Commit and push (`git.md`):
 
 - the coordination folder and `coordinations/index.md`;
+- `suggested-coordinations.md`, when you changed it;
 - the round's verified turn folders, with those experts' `session-index.md`;
 - the `important.md` of experts with no turn still running.
 
@@ -221,6 +233,8 @@ and log the SHA.
    ## Work done (simple: each expert area's changes and commit SHA; dispatch: each command's outcome, handoff link and commit SHA)
    ## Final state, item by item (met / not met)
    ## Gaps and questions (numbered, with recommendations)
+   ## Suggested coordinations (each for your yes; §9)
+   ## important.md (rules merged or removed to make room; files still above 90 % of the cap)
    ## Suggested next round, and its mode
    ## Milestones (times; the full log: coordinator-log.md)
    ```
@@ -228,9 +242,66 @@ and log the SHA.
 2. Push the branch or open the PR only if authorized. Otherwise, the results say the human does it.
 3. Change `experts/roster.md` and the root `index.md` only when a directory was created, closed or
    rescoped, as proposed in the summary.
-4. Update `session.md` (mark the round closed and add one line to the round table) and the
-   coordination's row in `coordinations/index.md`.
+4. Update `session.md`: mark the round closed, add one line to the round table, and bring
+   `## Open items` up to date with the results. Then refresh the coordination's row in
+   `coordinations/index.md`.
 5. Commit and push everything left from the round, with explicit paths, and give the receipt line.
 6. End with:
    `To continue this coordination in a new session: /<prefix>-coordinate <stamp>-<Name> <your message>`
    (in Codex, `$` instead of `/`).
+
+## 9. Suggested coordinations
+
+`suggested-coordinations.md`, at the repo root, lists coordination work the user approved for later and
+nobody has started: newest first, in the shape its header gives. An entry is headed by the `<Name>` of
+a coordination that does not exist yet, or by the folder name (`<stamp>-<Name>`) of another
+coordination, for a later round there.
+
+**An entry is written only on the user's word.**
+
+- **The user sends part of the work to a later coordination** ("this needs its own coordination"):
+  write the entry in the same reply.
+- **You find work that this coordination's `task.txt` does not cover, that needs two or more experts and
+  can be planned and accepted on its own**: don't do it on the side, and don't write the entry yet.
+  Propose it under "suggested coordinations" in the summary (§5) or the results (§8), or as a numbered
+  question, with its name, one line and its start command. Write the entry after the user's yes. The go
+  on a summary that lists it is that yes.
+- An expert in a coordinated turn raises such work in its handoff's Questions; you carry it to the
+  user. A direct turn writes entries by the same rules, with the turn as the source (`turn.md` §3).
+
+Every entry quotes the words that approved it and names their `feedbacks.md` entry. The explanation is
+at most five lines; longer material stays in this coordination as a versioned file, and the entry links
+it. When an entry for the same work exists, propose a change to that entry, not a second one. This
+coordination's own next round is never an entry: it is the next action in `session.md`. Work in one
+area is not an entry either: name the expert in the results.
+
+**An entry leaves in two ways.**
+
+- **Its work starts.** Move the block, unchanged, into the folder that takes it:
+  - when you create a coordination (§2), its entry (the same `<Name>`, or the entry the request names)
+    becomes `suggestion.md` at the coordination's root;
+  - when you open a round (§4), each entry headed by this coordination's folder name that the round
+    takes goes into `roundNN/suggestion.md`.
+
+  If an entry seems to cover the same work under another name, ask first.
+- **The user drops it**, because the work was done elsewhere or is no longer wanted. When you see that,
+  ask. On the user's word, remove the entry and log where the work went.
+
+An entry headed by a `<Name>` alone, whose coordination has a row in `coordinations/index.md`, has
+started: remove it. Whoever changes the file restores the order, and commits it with their own paths
+(`git.md`).
+
+## 10. Closing the coordination
+
+Rounds close as §8 says. The coordination itself closes only on the user's word, with no round open.
+
+1. Go through `## Open items` in `session.md` with the user. On their word, each item gets one end:
+   - an entry in `suggested-coordinations.md` (§9);
+   - a named expert, with the command that starts its turn (`<prefix>-plan <Expert> <request>`);
+   - dropped.
+2. Put `Status: CLOSED <yyyy-mm-dd>` at the top of `session.md`, with where each open item went.
+3. Set the status of the row in `coordinations/index.md` to `closed <yyyy-mm-dd>`.
+4. Commit and push (`git.md`), and give the receipt line.
+
+A closed coordination is history. It is never continued: other work starts a coordination that names
+it.

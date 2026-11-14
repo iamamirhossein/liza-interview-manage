@@ -13,6 +13,8 @@ every round is committed, so any session can continue where the last one stopped
 | Continue in a new session | the resume line at the end of the agent's last reply |
 | Work across areas | `/{{PREFIX}}-coordinate <Name> <request>`, for example `/{{PREFIX}}-coordinate {{EXAMPLE_COORDINATION}} {{EXAMPLE_COORDINATION_REQUEST}}` |
 | Find a coordination | `coordinations/index.md`, newest first |
+| Start a coordination that was set aside for later | `suggested-coordinations.md`: each entry ends with the command that starts it |
+| Close a finished coordination | say `close the coordination` in it. You decide where each open item goes |
 | Get a plan for another agent to execute | ask for an "implementation plan" in a turn |
 | Add a repo or folder | `Add <path> to the project.` |
 | Get a newer flow | `Upgrade the flow.` |
@@ -40,6 +42,8 @@ Routing is in `index.md`, coordinations in `coordinations/index.md`, owned paths
   where the coordinator does the work itself with the experts' recorded context, or in **dispatch
   mode**, where expert agents do it and the coordinator verifies their work and never codes. The
   round's summary says which; your request can choose.
+- The agent does no extra work on the side. Work that belongs to a later coordination is listed in
+  `suggested-coordinations.md`, and only after you say so.
 - Several people can work in different experts, or the same one, at the same time. Only one person
   works on a coordination at a time.
 

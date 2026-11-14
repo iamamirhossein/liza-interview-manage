@@ -3,8 +3,9 @@
 This repository is (or is about to become) a **manage repo**: the shared, Git-synced memory of one
 project. Agents do the project's work through it, in **experts** (`experts/<Name>/`, one area each) and
 **coordinations** (`coordinations/<stamp>-<Name>/`, work across areas, listed in
-`coordinations/index.md`). Everything is recorded in files and committed. Nothing lives only in chat or
-in an agent's memory.
+`coordinations/index.md`). Coordinations the user approved for later wait in
+`suggested-coordinations.md`. Everything is recorded in files and committed. Nothing lives only in chat
+or in an agent's memory.
 
 ## Which procedure applies now
 
@@ -26,6 +27,7 @@ Read `process/rules.md` first (it is short), then the procedure that matches:
 - edit `__Manager/AGENTS.md` or anything in `__Manager/process/` inside a project. An upgrade replaces
   them;
 - shorten, correct or reword the user's words where the flow keeps them verbatim;
+- put an entry in `suggested-coordinations.md` without the user's word;
 - change a code repo before the user's go on a written plan, or commit, push, merge or open a PR there
   beyond what that plan's authority allows;
 - stage without paths (`git add .`, or `git add -A` with no paths), or commit files your session did

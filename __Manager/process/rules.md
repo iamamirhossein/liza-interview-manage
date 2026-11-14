@@ -41,6 +41,8 @@ then an expert's `important.md`.
 - A coordination is `coordinations/<stamp>-<Name>/`, with `<Name>` in PascalCase. It holds `task.txt`,
   `feedbacks.md`, `session.md`, shared inputs and `roundNN/` folders. `coordinations/index.md` lists
   every coordination.
+- `suggested-coordinations.md`, at the root, lists coordination work the user approved for later and
+  nobody has started, newest first. Only the user's word puts an entry there (`coordinate.md` §9).
 - Deliverables are versioned (`<topic>-vN.md`) and live in their turn or round folder. A delivered
   version is never edited; a revision is the next version and stands alone.
 - The root `index.md` (routing, no status) and `experts/roster.md` (owned paths) change only when a
@@ -57,7 +59,8 @@ then an expert's `important.md`.
    approved authority allows it, and then only the feature branch, never a protected branch.
 4. The project's restricted commands (listed in the root `AGENTS.md`), deploys, and database or cloud
    changes run only when the approved authority grants them.
-5. Do only what the task names. An unnamed step, however natural, is not yours.
+5. Do only what the task names. An unnamed step, however natural, is not yours. Work you find beyond
+   the task is suggested to the user, never done on the side (`coordinate.md` §9).
 6. The manage repo is always committed and pushed. A direct turn commits at the end of every round (each
    user message); a coordination commits at its checkpoints and at its close. Commit only your own paths
    (`git.md`).
@@ -87,6 +90,9 @@ then an expert's `important.md`.
   an Objection, never silent obedience. Every dispatch plan names an integration owner for shared host
   files; it is never the coordinator.
 - One person works on a coordination at a time (a team agreement).
+- A coordination closes only on the user's word (`coordinate.md` §10). Each of its open items then goes
+  to `suggested-coordinations.md` or to a named expert, or is dropped. A closed coordination is never
+  continued.
 
 ## 7. Start and end of a session
 
@@ -98,11 +104,19 @@ then an expert's `important.md`.
 ## 8. `important.md`
 
 - It holds what a later session in this directory must know quickly: rules, reasons and questionable
-  decisions. Keep it generic and current, never a history. A new decision is appended or replaces the
-  related entry.
+  decisions. Keep it generic and current, never a history.
+- It is ordered by topic. A heading names a topic of the area, never a round, a milestone or a date. A
+  decision joins its topic's entry and replaces what it changes, with its source in brackets at the
+  end.
 - Add only genuine context. Never write "nothing to add".
 - Hard cap: 30,720 bytes. To make room, remove the similar rule, rewrite one rule to cover both cases,
-  or remove the most useless or obsolete rule (Git keeps the old text). Never split the file.
+  or remove the most useless or obsolete rule (Git keeps the old text). Never split the file. Name what
+  you merged or removed in your `session-summary.md` or handoff; a coordination's results repeat it for
+  the user.
+- A file still above 27,648 bytes (90 % of the cap) after making room is reported the same way. The
+  next change plan or summary that involves the expert proposes splitting it: another expert takes
+  part of the owned paths, and the rules for those paths move with them. The user's answer is recorded
+  in the file, and a no is not asked again.
 - Only a session working in that directory edits it: a turn there, or a coordinator recording a
   simple-mode round. Others don't read it by default.
 
@@ -111,10 +125,13 @@ then an expert's `important.md`.
 - `session-index.md`: one row per turn, newest first:
   `- [<turn>](turns/<turn>/session-summary.md) — <Status> — <About>`.
 - `coordinations/index.md`: one row per coordination, newest first:
-  `- [<stamp>-<Name>](<stamp>-<Name>/session.md) — <round NN open | round NN closed> — <About>`.
-- Each session writes only its own row and refreshes it at every commit. Git's union merge keeps rows
-  from other machines. If a turn or a coordination is listed twice, keep the row that matches its
+  `- [<stamp>-<Name>](<stamp>-<Name>/session.md) — <round NN open | round NN closed | closed <yyyy-mm-dd>> — <About>`.
+- `<About>` is the purpose of the turn or coordination, in at most 200 characters. Write it once, and
+  change it only when the purpose changes. The state is the status word; the history stays in
   `session-summary.md` or `session.md`.
+- Each session writes only its own row and refreshes its status at every commit. Git's union merge
+  keeps rows from other machines. If a turn or a coordination is listed twice, keep the row that
+  matches its `session-summary.md` or `session.md`.
 
 ## 10. Sizes and the harness
 
@@ -122,5 +139,9 @@ then an expert's `important.md`.
   grow past that.
 - The shell's working directory may not persist between calls. Use one self-contained `cd <abs> && …`
   per command, and absolute paths in every file write.
+- Every file is UTF-8 without a byte-order mark. Write files with the host's file tools, not with shell
+  redirection. In Windows PowerShell, `>`, `Out-File`, `Set-Content` and `Add-Content` write other
+  encodings, and `-Encoding utf8` adds the mark: when a shell must write a file there, use
+  `[System.IO.File]::WriteAllText('<abs path>', <text>)`.
 - Sub-agents cannot ask the user anything.
 - `style.md` defines how deliverables and replies look.

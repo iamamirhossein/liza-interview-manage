@@ -29,7 +29,8 @@ Read `rules.md` first.
     suggested PascalCase name. Create only what they choose (§6).
 - **The request needs two or more experts**: suggest `<prefix>-coordinate <Name> <request>` and stop,
   unless the user wants it handled in one directory (reading other areas, changing code only in its
-  own). `coordinations/` belongs to `coordinate.md`.
+  own). If the user wants it later, offer its entry in `suggested-coordinations.md` (§3).
+  `coordinations/` belongs to `coordinate.md`.
 
 ## 3. Direct turn
 
@@ -62,7 +63,7 @@ Never read a whole `turns/` folder.
 
   ```markdown
   # Turn <stamp> — <source> — <Dir>
-  About: <one line; it becomes the session-index row>
+  About: <the turn's purpose, in at most 200 characters; it becomes the session-index row>
   Status: IN PROGRESS | DONE | PARTIAL | BLOCKED
   Continues: <an earlier turn folder, or —>
 
@@ -93,13 +94,17 @@ expert's owned paths (`experts/roster.md`):
 A change that needs another expert's paths is a coordination: suggest
 `<prefix>-coordinate <Name> <request>`.
 
+**Suggested coordinations.** When the user sends work to a later coordination, or says yes to your
+suggestion of one, write its entry in `suggested-coordinations.md` as `coordinate.md` §9 says, with this
+turn as the source. Never write an entry without the user's word.
+
 **Close every round** (each user message):
 
 1. Give the `feedbacks.md` entry its `Answered by:` line, and bring `session-summary.md` up to date.
 2. Make sure this turn's row is at the top of `<Dir>/session-index.md` and current:
    `- [<turn>](turns/<turn>/session-summary.md) — <Status> — <About>`.
 3. Commit and push only your paths (`git.md`): the turn folder, `<Dir>/session-index.md`, and
-   `<Dir>/important.md` if you edited it.
+   `<Dir>/important.md` and `suggested-coordinations.md` if you edited them.
 4. End the reply with the receipt line, then:
    `To continue this turn in a new session: /<prefix>-plan <Dir>/turns/<turn-folder> <your message>`
    (in Codex, `$` instead of `/`).
@@ -177,6 +182,7 @@ Handoff for: <consumers>, coordinator
    ## Verified (commands and real results; skips with reasons)
    ## Questions (numbered, each with a recommendation)
    ## Objections to the coordinator's decisions
+   ## important.md (only when you made room: what you merged or removed; its size if above 27,648 bytes)
    ## Next
    ```
 
@@ -189,6 +195,8 @@ Further rules for a coordinated turn:
 
 - Make no manage commit; the coordinator commits the round. Add no resume line.
 - You cannot ask the user. Questions and objections go in the handoff.
+- Work you find that the command does not cover goes under Questions in the handoff. Never write in
+  `suggested-coordinations.md`.
 - A command that conflicts with the rules, the root `AGENTS.md` or your `important.md` gets an Objection
   and a PARTIAL or BLOCKED outcome, never silent obedience.
 - Start no sub-agents unless the command allows it.
@@ -210,8 +218,10 @@ In a coordination, the coordinator adds them at the round's close. Commit them w
 ## 7. `important.md`
 
 Add only what a later session here must know quickly: a rule, a reason or a questionable decision.
-Keep it generic and current, never a history, and replace the related entry when a decision changes.
-The hard cap is 30,720 bytes; make room by merging or removing rules, never by splitting the file. The
+Keep it generic and current, never a history. Order it by topic, never by round, milestone or date: a
+decision joins its topic's entry and replaces what it changes. The hard cap is 30,720 bytes; make room
+by merging or removing rules, never by splitting the file, and name what you merged or removed in
+`session-summary.md` (in a coordinated turn, also in the handoff). `rules.md` §8 has the full rules. The
 root `AGENTS.md` and `rules.md` take precedence over it, and an explicit user decision replaces an entry.
 
 ## 8. Close-out

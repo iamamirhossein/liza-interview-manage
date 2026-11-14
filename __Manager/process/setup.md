@@ -175,6 +175,7 @@ alone), commit, and ask again. Build nothing before the user explicitly approves
      - `CLAUDE.md`;
      - `README.md`, which replaces the template's manual;
      - `index.md`;
+     - `suggested-coordinations.md` (the header only);
      - `.env.example`;
      - and remove the template's `LICENSE`. It covers the template, not this project's records; the
        flow's own files keep their notice in `__Manager/process/LICENSE`;

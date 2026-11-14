@@ -2,6 +2,12 @@
 session-index.md merge=union
 coordinations/index.md merge=union
 
+# Entries written on different machines are all kept too (coordinate.md §9).
+suggested-coordinations.md merge=union
+
+# Markdown has LF line endings on every machine, so a row is the same line everywhere.
+*.md text eol=lf
+
 # Evidence and archived records stay byte-exact.
-**/evidence/** -whitespace
-**/archive/** -whitespace
+**/evidence/** -text -whitespace
+**/archive/** -text -whitespace

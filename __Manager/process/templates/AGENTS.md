@@ -2,7 +2,8 @@
 
 This is {{PROJECT}}'s manage repo, run by the flow. For any request, read `__Manager/AGENTS.md` (which
 procedure applies) and `__Manager/process/rules.md` first. Route with `index.md`; coordinations are
-listed in `coordinations/index.md`. On a machine without `.env`, run `__Manager/process/join.md` first.
+listed in `coordinations/index.md`, and the ones waiting to start in `suggested-coordinations.md`. On a
+machine without `.env`, run `__Manager/process/join.md` first.
 
 ## The project
 
