@@ -18,11 +18,18 @@ Continues: —
 - `c1-answer-draft-v1.md`, `change-plan-v1.md` (branch `feature/c1-translate-to-armenian` from
   `origin/main` `ec73633`, 2 questions).
 
+- 16:38 "go": `REPO_ANSWERS` `feature/c1-translate-to-armenian` @ `68fd901`, from `origin/main`
+  `ec73633`, local only:
+  - `questions/C1-translate-to-armenian/README.md`, whose answer is labelled "written with AI: Claude
+    Code";
+  - C1 added to the root README.
+- Check: the translation line ends with U+0589 `։`.
+
 ## Open items
 
-- Waiting for the go (and ideally a native check).
+- The user pushes `feature/c1-translate-to-armenian` and merges its PR.
+- A native-speaker check: the user did not say whether one was done.
 
 ## Resume notes
 
-- After the go: branch, write the README from the latest draft, add C1 to the root README, then one
-  path-scoped commit. No push.
+- Nothing pending in this turn beyond the push, the merge and the optional native check.
