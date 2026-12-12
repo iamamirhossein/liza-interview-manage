@@ -4,6 +4,8 @@ One row per turn, newest first: `- [<turn>](turns/<turn>/session-summary.md) —
 `<About>` is the turn's purpose in at most 200 characters. Each turn writes and refreshes only its own
 row. Read only the rows you need, then only the turn files you need.
 
+- [turn-2026-12-12_16-36-direct-Amirhossein](turns/turn-2026-12-12_16-36-direct-Amirhossein/session-summary.md) — IN PROGRESS — Add question C1: translate "Your order is accepted, we will contact you within an hour." into Armenian
+
 - [turn-2026-12-12_16-31-direct-Amirhossein](turns/turn-2026-12-12_16-31-direct-Amirhossein/session-summary.md) — IN PROGRESS — Add question B3: rewrite a system prompt so the bot answers in the user's language, keeps names and code, and doesn't make things up
 
 - [turn-2026-12-12_16-26-direct-Amirhossein](turns/turn-2026-12-12_16-26-direct-Amirhossein/session-summary.md) — IN PROGRESS — Add question B2: detect_lang(text) returning hy/ru/en/mixed in at most 15 lines; review the user's answer
