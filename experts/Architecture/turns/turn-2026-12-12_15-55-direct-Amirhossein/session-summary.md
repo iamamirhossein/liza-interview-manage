@@ -44,10 +44,20 @@ Continues: —
   - The root `AGENTS.md` project rules now say `questions/<ID>-<slug>/`, Python/FastAPI, no tests and
     no complexity section.
 
+- 16:22: the user pushed the branch, and its PR conflicted.
+  - Cause: B1 was squash-merged into `main` as `4e08861`, so the original B1 commit `44f3709` on this
+    branch conflicted with it in `pyproject.toml` and `uv.lock`. The two trees are identical
+    (`git diff 44f3709 4e08861` is empty).
+  - Fix, at the user's explicit request: merged `origin/main` into the branch, kept the branch side for
+    both files, and committed `1f1a87f`. A normal push to `feature/no-tests-rule` followed, with no
+    force push and no rebase.
+  - The branch tree equals `30fe9ec`. The diff against `main` is exactly the 4 planned files.
+
 ## Open items
 
-- The user pushes `feature/no-tests-rule` and merges B1, then this branch, into `main`.
+- The user merges the `feature/no-tests-rule` PR into `main`.
 
 ## Resume notes
 
-- Nothing pending in this turn beyond the user's push and merge.
+- The repo uses squash merges on GitHub. A branch stacked on an unmerged branch will conflict after the
+  squash. Branch from `main` once the earlier PR is merged.

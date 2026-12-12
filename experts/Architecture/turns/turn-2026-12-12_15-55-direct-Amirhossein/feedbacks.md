@@ -1,5 +1,10 @@
 # feedbacks — experts/Architecture — turn 2026-12-12_15-55 direct-Amirhossein
 
+## 2026-12-12 16:22 — input
+> pushed but PR has conflict, resolve it
+
+**Answered by:** the merge commit `1f1a87f` on `feature/no-tests-rule`, pushed (see `session-summary.md`)
+
 ## 2026-12-12 16:17 — input
 > go on Architecture plan v2, and yes update AGENTS.md
 

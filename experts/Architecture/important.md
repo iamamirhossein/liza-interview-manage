@@ -13,6 +13,9 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
 
 ## Repo state and layout
 
+- PRs into `main` are squash-merged on GitHub. Never stack a branch on an unmerged one: after the
+  squash it conflicts. Wait for the merge and branch from `origin/main` [B1 squash `4e08861`, conflict
+  fixed in `1f1a87f`].
 - `main` is the default and integration branch. Its initial commit is `85cbc9e` (stack, ADR 0001)
   [setup-proposal-v1 q1].
 - Layout: one folder per question, `questions/<ID>-<slug>/`, owned by `Answers`; the AI usage record
