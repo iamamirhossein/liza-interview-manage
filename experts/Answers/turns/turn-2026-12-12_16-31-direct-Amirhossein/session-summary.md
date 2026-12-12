@@ -9,9 +9,9 @@ Continues: —
 
 ## AI usage (for AiUsageReport)
 
-- So far the whole B3 answer is from Claude Code: the new system prompt (sections for language, not
-  translating, and not knowing) and the "why it answered in Russian" note. The user's own part: none
-  yet (see question 1 in `change-plan-v1.md`).
+- The whole B3 answer is from Claude Code: the new system prompt (sections for language, not
+  translating, and not knowing) and the "why it answered in Russian" note. The user reviewed it and
+  accepted it unchanged ("go", 16:33).
 
 ## Done (deliverables in this folder, commit SHAs)
 
@@ -19,11 +19,15 @@ Continues: —
 - `change-plan-v1.md`: `questions/B3-system-prompt/README.md` plus the root README list, branch
   `feature/b3-system-prompt` from `origin/main` `d576b52`, 2 questions.
 
+- 16:33 "go": the user accepted the AI-written prompt as is. `REPO_ANSWERS` `feature/b3-system-prompt`
+  @ `3422fe0`, from `origin/main` `d576b52`, local only:
+  - `questions/B3-system-prompt/README.md`, whose answer is labelled "written with AI: Claude Code";
+  - B3 added to the root README.
+
 ## Open items
 
-- Waiting for the go, or for the user's own version of the prompt.
+- The user pushes `feature/b3-system-prompt` and merges its PR.
 
 ## Resume notes
 
-- After the go: branch, write the README from the latest draft, add B3 to the root README, then one
-  path-scoped commit. No push.
+- Nothing pending in this turn beyond the user's push and merge.
