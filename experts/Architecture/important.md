@@ -13,9 +13,9 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
 
 ## Repo state and layout
 
-- `REPO_ANSWERS` was empty at setup, with an unborn `master` branch. `main` is the agreed default and
-  integration branch; the first change plan creates the initial commit there [setup-proposal-v1 q1].
-- Layout: one folder per question, `questions/<NN>-<slug>/`, owned by `Answers`; the AI usage record
+- `main` is the default and integration branch. Its initial commit is `85cbc9e` (stack, ADR 0001)
+  [setup-proposal-v1 q1].
+- Layout: one folder per question, `questions/<ID>-<slug>/`, owned by `Answers`; the AI usage record
   lives in `ai-usage/**`, owned by `AiUsageReport` [setup-proposal-v1 q4].
 
 ## Stack and readability
@@ -24,4 +24,11 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
   `turns/turn-2026-12-12_15-55-direct-Amirhossein/feedbacks.md`].
 - Everything stays simple, clean and readable: the interviewer must be able to read it fast. Prefer the
   standard library, plain names and small files over cleverness or abstraction [same source].
-- Tooling and file conventions: proposed in `change-plan-v1.md` of that turn; current once approved.
+- The canonical record is `REPO_ANSWERS`: `docs/adr/0001-python-fastapi-and-readability.md`:
+  - one folder per question, `questions/<ID>-<slug>/`, using Liza's ID; it holds `README.md`,
+    `solution.py` (or `app.py`) and `test_solution.py`;
+  - uv with one root `pyproject.toml`, which is not a package (`[tool.uv] package = false`);
+  - pytest; no formatter.
+  [approved change-plan-v1, 2026-12-12 16:05]
+- The README's pip path is `pip install pytest` plus the listed dependencies. `pip install -e .` fails
+  because the repo is not a package.
