@@ -13,7 +13,12 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
 
 ## Question folders
 
-- One folder per question: `questions/<NN>-<slug>/`. Its `README.md` holds the question verbatim and
-  the answer, next to any code [setup-proposal-v1 q4].
+- One folder per question: `questions/<ID>-<slug>/`, using Liza's ID (for example `B1`). It holds
+  `README.md` and, when code helps, a short `solution.py` (or `app.py`) [setup-proposal-v1 q4; user,
+  B1 turn 16:05].
+- README order: the question verbatim → "My answer", in the user's exact words → "Extra problems
+  (suggested by AI: Claude Code)" when there are any → "The fixed version" [user, B1 turn 16:05].
+- No unit tests and no time/space complexity section. Keep the code to a short, direct fix rather than
+  a complete production version [user, B1 turn 16:12].
 - AI help is part of the deliverable: when Claude Code contributes to an answer, say so in the turn's
   records so `AiUsageReport` can report it (the user's description, `task.txt`).

@@ -26,10 +26,16 @@ Continues: —
   does not exist yet (expected until the first question lands); `git status --porcelain` is clean.
 - `important.md` updated: the stack and conventions are now current.
 
+- The user pushed `main` (`origin/main` = `85cbc9e`).
+- 16:15: `change-plan-v2.md`, which makes "no unit tests, no complexity" project-wide (the user's
+  decision, made in the Answers turn).
+
 ## Open items
 
-- The user pushes `main`: `git -C <REPO_ANSWERS> push -u origin main`.
+- Waiting for the go on `change-plan-v2.md`, and an OK to update the root `AGENTS.md` project rule.
 
 ## Resume notes
 
-- After the push, the Answers B1 plan (`change-plan-v2.md`) can run.
+- After the go: branch `feature/no-tests-rule` from the newest `origin/main`, edit the ADR, run
+  `uv remove --dev pytest`, remove the pytest config, update the README's Run section, then one
+  path-scoped commit.

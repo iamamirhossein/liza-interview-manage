@@ -1,5 +1,19 @@
 # feedbacks — experts/Answers — turn 2026-12-12_16-01 direct-Amirhossein
 
+## 2026-12-12 16:12 — input
+> we don't need any unit test and complexity
+
+Answers to the follow-up questions (AskUserQuestion):
+> For B1, how simple should the fixed code be? → "Short fix (Recommended)" (one small async function, no retry loop; retry mentioned in the README only)
+> Should 'no unit tests, no complexity' apply to the whole project, or only to B1? → "Whole project (Recommended)"
+
+**Answered by:** `REPO_ANSWERS` commit `44f3709` on `feature/b1-async-model-call` (B1 with no tests, short `solution.py`, no complexity section); the project-wide part went to `experts/Architecture` `change-plan-v2.md` in turn `turn-2026-12-12_15-55-direct-Amirhossein`
+
+## 2026-12-12 16:10 — input
+> go on B1
+
+**Answered by:** `REPO_ANSWERS` commit on `feature/b1-async-model-call` (see `session-summary.md`). This approves `change-plan-v2.md`.
+
 ## 2026-12-12 16:05 — input
 > 1- agreed, but mention AI said extras 2- keep my words 3- yes 4- yes
 

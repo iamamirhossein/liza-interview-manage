@@ -28,7 +28,10 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
   - one folder per question, `questions/<ID>-<slug>/`, using Liza's ID; it holds `README.md`,
     `solution.py` (or `app.py`) and `test_solution.py`;
   - uv with one root `pyproject.toml`, which is not a package (`[tool.uv] package = false`);
-  - pytest; no formatter.
+  - no formatter.
   [approved change-plan-v1, 2026-12-12 16:05]
-- The README's pip path is `pip install pytest` plus the listed dependencies. `pip install -e .` fails
-  because the repo is not a package.
+- No unit tests and no time/space complexity sections anywhere; code is a short, direct fix. This
+  replaces the pytest and `test_solution.py` parts of ADR 0001, which `change-plan-v2.md` updates
+  [user, Answers B1 turn 16:12, "Whole project"].
+- `pip install -e .` fails because the repo is not a package; the README's pip path installs the listed
+  dependencies directly.

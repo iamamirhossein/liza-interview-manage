@@ -1,5 +1,12 @@
 # feedbacks — experts/Architecture — turn 2026-12-12_15-55 direct-Amirhossein
 
+## 2026-12-12 16:15 — input (relayed from the Answers turn)
+> we don't need any unit test and complexity
+
+Scope chosen by the user (AskUserQuestion): "Whole project (Recommended)". The full record is in `experts/Answers/turns/turn-2026-12-12_16-01-direct-Amirhossein/feedbacks.md` 16:12.
+
+**Answered by:** `change-plan-v2.md`
+
 ## 2026-12-12 16:05 — input
 > go
 
