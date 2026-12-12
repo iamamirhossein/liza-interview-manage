@@ -23,11 +23,18 @@ Continues: —
   These went into `ai-usage-report-draft-v2.md`, the current version. `change-plan-v1.md` is otherwise
   unchanged.
 
+- 16:52 "go": `REPO_ANSWERS` `feature/ai-usage-report` @ `b04dc78`, from `origin/main` `cc85f12`, local
+  only:
+  - `ai-usage/README.md`, from draft v2;
+  - an "AI usage" section in the root README that links to it.
+- Check: all 13 links in both files resolve to existing files.
+
 ## Open items
 
-- Waiting for the go on `change-plan-v1.md`, with draft v2 as the content.
+- The user pushes `feature/ai-usage-report` and merges its PR.
+- If more questions are added later, add their rows to `ai-usage/README.md` (from each Answers turn's
+  "AI usage" section).
 
 ## Resume notes
 
-- After the go: branch `feature/ai-usage-report` from `origin/main`, write `ai-usage/README.md` from
-  draft v2, link it from the root README, then one path-scoped commit. No push.
+- Nothing pending in this turn beyond the push and the merge.

@@ -18,3 +18,14 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
 - Keep a running record as questions are answered, so the final report is not reconstructed from
   memory. The verbatim `feedbacks.md` and `session-summary.md` files of `experts/Answers` turns are the
   primary source [setup-proposal-v1 q3].
+
+## The report
+
+- The canonical report is `REPO_ANSWERS`: `ai-usage/README.md`. It is written in the user's voice and
+  has one table row per question (what I did / what the AI did / what I used), linked from the root
+  README [change-plan-v1, `b04dc78`].
+- The facts it states, all from the user: Claude Code was the only AI tool used; the user checked the
+  Armenian answers (C1–C3) with other apps; the private notes repo is mentioned without a link
+  [`feedbacks.md` 2026-12-12 16:51].
+- For each new question, add a row from that Answers turn's "AI usage" section. Never claim more than
+  the records say.
