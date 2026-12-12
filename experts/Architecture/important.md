@@ -17,5 +17,11 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
   integration branch; the first change plan creates the initial commit there [setup-proposal-v1 q1].
 - Layout: one folder per question, `questions/<NN>-<slug>/`, owned by `Answers`; the AI usage record
   lives in `ai-usage/**`, owned by `AiUsageReport` [setup-proposal-v1 q4].
-- The stack is not decided. The parent folder name suggests FastAPI / Python, but nothing confirms it;
-  decide it once the questions are known [discovery-answers-v1].
+
+## Stack and readability
+
+- Coding answers are in Python; FastAPI only when a question needs a framework [user decision,
+  `turns/turn-2026-12-12_15-55-direct-Amirhossein/feedbacks.md`].
+- Everything stays simple, clean and readable: the interviewer must be able to read it fast. Prefer the
+  standard library, plain names and small files over cleverness or abstraction [same source].
+- Tooling and file conventions: proposed in `change-plan-v1.md` of that turn; current once approved.
