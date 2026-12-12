@@ -52,5 +52,9 @@ only.
 Locked rules for the whole project, added when the user decides them. Keep this file short; area rules
 belong in `experts/<Name>/important.md`.
 
-- Answers live one folder per question: `questions/<NN>-<slug>/`, with the question verbatim and the
-  answer in its `README.md`, plus any code (setup-proposal-v1 question 4, approved).
+- Answers live one folder per question, `questions/<ID>-<slug>/`, using Liza's question ID. Each folder
+  has a `README.md` with the question verbatim and the answer, plus, when code helps, a short
+  `solution.py` (or `app.py`) (setup-proposal-v1 question 4; Liza IDs: the user, 2026-12-12 16:05).
+- Code is Python; FastAPI only when a question needs a framework. Keep everything simple and quick for
+  the interviewer to read. No unit tests and no time/space complexity sections (the user, 2026-12-12
+  15:55 and 16:12; `REPO_ANSWERS` ADR 0001).

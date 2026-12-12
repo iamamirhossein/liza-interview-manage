@@ -30,8 +30,8 @@ changes. Add only what genuinely matters. Hard cap: 30,720 bytes.
   - uv with one root `pyproject.toml`, which is not a package (`[tool.uv] package = false`);
   - no formatter.
   [approved change-plan-v1, 2026-12-12 16:05]
-- No unit tests and no time/space complexity sections anywhere; code is a short, direct fix. This
-  replaces the pytest and `test_solution.py` parts of ADR 0001, which `change-plan-v2.md` updates
-  [user, Answers B1 turn 16:12, "Whole project"].
+- No unit tests and no time/space complexity sections anywhere; code is a short, direct fix. ADR 0001
+  says so, and pytest is gone from `pyproject.toml` [user, Answers B1 turn 16:12, "Whole project";
+  change-plan-v2, `30fe9ec`].
 - `pip install -e .` fails because the repo is not a package; the README's pip path installs the listed
   dependencies directly.

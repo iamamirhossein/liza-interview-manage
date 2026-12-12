@@ -1,5 +1,10 @@
 # feedbacks — experts/Architecture — turn 2026-12-12_15-55 direct-Amirhossein
 
+## 2026-12-12 16:17 — input
+> go on Architecture plan v2, and yes update AGENTS.md
+
+**Answered by:** `REPO_ANSWERS` `30fe9ec` on `feature/no-tests-rule`; the root `AGENTS.md` project rules
+
 ## 2026-12-12 16:15 — input (relayed from the Answers turn)
 > we don't need any unit test and complexity
 

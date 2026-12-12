@@ -30,12 +30,24 @@ Continues: —
 - 16:15: `change-plan-v2.md`, which makes "no unit tests, no complexity" project-wide (the user's
   decision, made in the Answers turn).
 
+- 16:17: "go" on `change-plan-v2.md`, and the user's OK to update the root `AGENTS.md`.
+  - `REPO_ANSWERS` `feature/no-tests-rule` @ `30fe9ec`, local only:
+    - ADR 0001 edited in place: no tests, no complexity section, short direct fixes, uv only;
+    - pytest group and config removed from `pyproject.toml` / `uv.lock`;
+    - the README's "Run" became "Setup" (`uv sync` / `pip install httpx`).
+  - Deviation: the branch is based on `origin/feature/b1-async-model-call` (`44f3709`), not on
+    `origin/main`. B1 was pushed but not merged, and the plan's own note was to avoid conflicts in
+    `README.md` and `pyproject.toml`. Merging B1 and then this branch is conflict-free.
+  - Checks: `uv lock` resolved 8 packages with no pytest in the lock. A grep for
+    `pytest|complexity|test_solution` finds only the ADR's own rule and `.gitignore`'s `.pytest_cache/`
+    (harmless, and not in the plan's paths).
+  - The root `AGENTS.md` project rules now say `questions/<ID>-<slug>/`, Python/FastAPI, no tests and
+    no complexity section.
+
 ## Open items
 
-- Waiting for the go on `change-plan-v2.md`, and an OK to update the root `AGENTS.md` project rule.
+- The user pushes `feature/no-tests-rule` and merges B1, then this branch, into `main`.
 
 ## Resume notes
 
-- After the go: branch `feature/no-tests-rule` from the newest `origin/main`, edit the ADR, run
-  `uv remove --dev pytest`, remove the pytest config, update the README's Run section, then one
-  path-scoped commit.
+- Nothing pending in this turn beyond the user's push and merge.
