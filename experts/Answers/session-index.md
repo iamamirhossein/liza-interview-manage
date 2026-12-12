@@ -4,4 +4,6 @@ One row per turn, newest first: `- [<turn>](turns/<turn>/session-summary.md) —
 `<About>` is the turn's purpose in at most 200 characters. Each turn writes and refreshes only its own
 row. Read only the rows you need, then only the turn files you need.
 
+- [turn-2026-12-12_16-26-direct-Amirhossein](turns/turn-2026-12-12_16-26-direct-Amirhossein/session-summary.md) — IN PROGRESS — Add question B2: detect_lang(text) returning hy/ru/en/mixed in at most 15 lines; review the user's answer
+
 - [turn-2026-12-12_16-01-direct-Amirhossein](turns/turn-2026-12-12_16-01-direct-Amirhossein/session-summary.md) — IN PROGRESS — Add question B1: problems in an async Telegram bot's blocking model call, with fixes, solution and tests
