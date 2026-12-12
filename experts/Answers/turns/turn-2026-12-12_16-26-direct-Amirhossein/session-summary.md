@@ -23,11 +23,18 @@ Continues: —
 - `change-plan-v1.md`: `questions/B2-detect-lang/`, branch `feature/b2-detect-lang` from `origin/main`
   `1e0764e`, 2 questions.
 
+- 16:28 "go" (the improved code; threshold 0.8): `REPO_ANSWERS` `feature/b2-detect-lang` @ `51b9683`,
+  from `origin/main` `1e0764e`, local only:
+  - `questions/B2-detect-lang/README.md`, with the user's code verbatim under "My answer" and the
+    suggestions labelled as from AI;
+  - `solution.py` (14 lines: two blank lines after the import, per PEP 8);
+  - B2 added to the root README.
+- Check: an inline run of `solution.py` on 9 inputs matches the review (`֏ 500` → mixed, `և` → hy).
+
 ## Open items
 
-- Waiting for the go on `change-plan-v1.md`.
+- The user pushes `feature/b2-detect-lang` and merges its PR. The push is not in this plan's authority.
 
 ## Resume notes
 
-- After the go: branch, write the README (the user's code verbatim under "My answer") and
-  `solution.py`, add B2 to the root README, run the inline check, then one path-scoped commit. No push.
+- Nothing pending in this turn beyond the user's push and merge.

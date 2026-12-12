@@ -1,5 +1,10 @@
 # feedbacks — experts/Answers — turn 2026-12-12_16-26 direct-Amirhossein
 
+## 2026-12-12 16:28 — input
+> go
+
+**Answered by:** the `REPO_ANSWERS` commit on `feature/b2-detect-lang` (see `session-summary.md`). It approves `change-plan-v1.md` with its recommendations: the improved code in `solution.py`, and threshold 0.8.
+
 ## 2026-12-12 16:26 — input
 > Answer next question is: B2. Write a function detect_lang(text) returning "hy", "ru", "en" or "mixed" (up to 15 lines, Python). and my short answer is: import re
 >
