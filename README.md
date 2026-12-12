@@ -1,54 +1,54 @@
-# flow
+# Liza Interview — manage repo
 
-A template for a **manage repo**: the Git-synced memory of an AI-assisted project. Your agent (Claude
-Code, Codex, or any agent that reads `AGENTS.md`) does the work through it, in **experts** (one area
-each, under `experts/`) and **coordinations** (work across areas, under `coordinations/`). Every request
-is kept word for word, every result is a file, and every round is committed, so any new session can
-pick up where the last one stopped. There are no scripts: the agent follows the markdown in `__Manager/`.
+This is the shared memory of Liza Interview. AI agents work here in **experts** (`experts/`, one area each)
+and **coordinations** (`coordinations/`, work across areas). Every request is kept word for word and
+every round is committed, so any session can continue where the last one stopped.
 
-## Start a project
-
-1. **Copy this template** into a new repo, one copy per project: use GitHub's *Use this template*, or
-   `git clone https://github.com/FarhadGhE/flow my-project-manage`.
-2. **Open your agent** in that folder, with your strongest model.
-3. **Say `Set up this project.`** It asks four questions: the project's name, every involved directory
-   (code repos, document folders, planned new code), the project in your own words, and the remote for
-   this manage repo.
-4. **Review the proposal.** The agent reads each directory without changing it, then proposes the first
-   experts, what each one owns, and the project's settings. Say `approve`, or tell it what to change.
-5. **Done.** It creates the experts, installs the commands on this machine (if you said yes), commits,
-   and replaces this README with a manual for your project.
-
-You can also let the agent do steps 1–3. Open it anywhere and say:
-`Set up a manage repo for my project in ~/work/my-project-manage, using https://github.com/FarhadGhE/flow.`
-
-**Agents:** to set up a project from this repo, clone it into the folder the user names (create the
-folder if needed; it must be empty), then read `__Manager/AGENTS.md` there and follow the setup.
-
-## Use it afterwards
+## Use it
 
 | To | Say (in Codex, `$` instead of `/`) |
 |---|---|
-| Work in one area | `/<prefix>-plan <Expert> <request>` |
-| Let the agent pick the area | `/<prefix>-plan <request>` |
+| Work in one area | `/liza-plan <Expert> <request>`, for example `/liza-plan Answers add question 1: <the question, verbatim>` |
+| Let the agent pick the area | `/liza-plan <request>` |
 | Continue in a new session | the resume line at the end of the agent's last reply |
-| Work across areas | `/<prefix>-coordinate <Name> <request>`. You say `go` on a short plan before anything changes. Simple work the agent does itself; the rest it dispatches to the experts |
-| Start a coordination that was set aside for later | `suggested-coordinations.md` lists them, each with its command. Nothing is listed without your word |
+| Work across areas | `/liza-coordinate <Name> <request>`, for example `/liza-coordinate FinalReport write the AI usage report from every answered question` |
+| Find a coordination | `coordinations/index.md`, newest first |
+| Start a coordination that was set aside for later | `suggested-coordinations.md`: each entry ends with the command that starts it |
+| Close a finished coordination | say `close the coordination` in it. You decide where each open item goes |
+| Get a plan for another agent to execute | ask for an "implementation plan" in a turn |
 | Add a repo or folder | `Add <path> to the project.` |
-| Set up another machine or teammate | open the agent in their clone and say `Set me up on this machine.` |
 | Get a newer flow | `Upgrade the flow.` |
 
-`<prefix>` is chosen at setup (for example `acme`, giving `/acme-plan`). Without the commands, open the
-agent inside the manage repo and say `plan <Expert>: <request>` or `coordinate <Name>: <request>`.
+Without the per-machine commands, open the agent inside this repo and say `plan <Expert>: <request>`
+or `coordinate <Name>: <request>`.
 
-## What is inside
+## Experts
 
-`__Manager/AGENTS.md` is the first file every agent reads. `__Manager/process/` holds the rules,
-procedures and templates. Projects never edit it; `Upgrade the flow.` replaces it.
+| Expert | Owns |
+|---|---|
+| `Architecture` | stack, layout and conventions of the answers repo; `docs/adr/**` |
+| `Answers` | the interview questions and their answers; `questions/**` |
+| `AiUsageReport` | the record and final report of how AI was used; `ai-usage/**` |
 
-## Suggestions and license
+Routing is in `index.md`, coordinations in `coordinations/index.md`, owned paths in
+`experts/roster.md`, and settings and authority defaults in `AGENTS.md`.
 
-Suggestions are welcome as issues or pull requests, as long as they make sense for every project, not
-just one stack or team. The flow is dedicated to the public domain under [CC0 1.0](LICENSE). You can
-use, copy, modify and share it for any purpose, without asking and without credit. Contributions are
-accepted under the same terms.
+## Good to know
+
+- Every round ends with a line like `Manage: 3f2c1a9 pushed`. A reply without it is unfinished, so ask
+  for it.
+- Code changes start with a short plan, and nothing changes until you say `go`. The plan states the
+  authority: branch, push, PR, migrations, deploys, spending. Work happens on a feature branch with
+  local commits; pushes and PRs happen only as approved.
+- A turn in one expert changes only that expert's paths. A coordination round runs in **simple mode**,
+  where the coordinator does the work itself with the experts' recorded context, or in **dispatch
+  mode**, where expert agents do it and the coordinator verifies their work and never codes. The
+  round's summary says which; your request can choose.
+- The agent does no extra work on the side. Work that belongs to a later coordination is listed in
+  `suggested-coordinations.md`, and only after you say so.
+- Several people can work in different experts, or the same one, at the same time. Only one person
+  works on a coordination at a time.
+
+## Another machine or teammate
+
+Clone this repo, open the agent in it, and say `Set me up on this machine.`

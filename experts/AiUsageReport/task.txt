@@ -1,0 +1,8 @@
+FLOW SETUP
+Project: liza · Expert: AiUsageReport · Created 2026-12-12 15:55 (Asia/Yerevan) by __Manager/turns/turn-2026-12-12_15-48-direct-Amirhossein
+Domain: The final write-up for Liza Studio on how AI agents were used: which questions Claude Code helped with and which of its answers were used.
+Owned paths: planned — REPO_ANSWERS: ai-usage/**
+Evidence: __Manager/turns/turn-2026-12-12_15-48-direct-Amirhossein/discovery-answers-v1.md; approved in setup-proposal-v1.md
+
+The project, in the user's words (verbatim):
+This is an interview stages that I am going to pass, The Liza studio prepared some questions and I will answer them, they granted permission to use AI Agents and at the end I will describe them how I used and what was the questions I have got help from Claude code and used it's answers.

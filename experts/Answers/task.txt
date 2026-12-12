@@ -1,0 +1,8 @@
+FLOW SETUP
+Project: liza · Expert: Answers · Created 2026-12-12 15:55 (Asia/Yerevan) by __Manager/turns/turn-2026-12-12_15-48-direct-Amirhossein
+Domain: Liza Studio's interview questions and the answers to them, as code and documents, one folder per question.
+Owned paths: planned — REPO_ANSWERS: questions/**
+Evidence: __Manager/turns/turn-2026-12-12_15-48-direct-Amirhossein/discovery-answers-v1.md; approved in setup-proposal-v1.md
+
+The project, in the user's words (verbatim):
+This is an interview stages that I am going to pass, The Liza studio prepared some questions and I will answer them, they granted permission to use AI Agents and at the end I will describe them how I used and what was the questions I have got help from Claude code and used it's answers.
